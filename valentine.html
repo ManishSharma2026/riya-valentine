@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Riya 💘</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#0f0c29;
+  --bg2:#302b63;
+  --bg3:#24243e;
+  --accent:#ff4d8d;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Inter', sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+  color:white;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:absolute;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle, rgba(255,77,141,0.35), transparent 70%);
+  animation:pulse 6s infinite alternate;
+  z-index:-1;
+}
+@keyframes pulse{
+  from{transform:scale(1);}
+  to{transform:scale(1.25);}
+}
+
+.card{
+  width:90%;
+  max-width:700px;
+  padding:50px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.15);
+  text-align:center;
+  transition:all .6s ease;
+}
+
+h1{
+  font-family:'Playfair Display', serif;
+  font-size:38px;
+  margin-bottom:20px;
+}
+
+.buttons{
+  margin-top:25px;
+}
+
+button{
+  padding:14px 28px;
+  font-size:16px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  transition:all .2s ease;
+}
+
+#yes{
+  background:var(--accent);
+  color:white;
+  box-shadow:0 10px 30px rgba(255,77,141,0.4);
+}
+
+#no{
+  margin-left:15px;
+  background:rgba(255,255,255,0.15);
+  color:white;
+}
+
+.love-message{
+  opacity:0;
+  margin-top:30px;
+  font-size:17px;
+  line-height:1.7;
+  transition:opacity 1.2s ease;
+}
+
+.show{
+  opacity:1;
+}
+
+/* FUN SCHEDULE CARDS */
+
+.schedule{
+  margin-top:35px;
+  display:none;
+}
+
+.schedule-title{
+  font-family:'Playfair Display', serif;
+  margin-bottom:20px;
+  font-size:24px;
+}
+
+.timeline{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.event-card{
+  padding:15px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);
+  opacity:0;
+  transform:translateY(20px) scale(0.95);
+  transition:all .5s ease;
+}
+
+.event-card.show-card{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Riya, my Bandar 🐒 💘</h1>
+  <p>Will you be my Valentine?</p>
+
+  <div class="buttons" id="buttons">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+  <div class="love-message" id="loveMessage">
+    Thank you for being my Valentine.  
+    You make every normal day feel special and every special day unforgettable.  
+    I love your smile, your laugh, your energy, and even your little bandar moments 🐒.  
+    I love you so much, and today is just one more reason to show you that. 💖
+  </div>
+
+  <div class="schedule" id="schedule">
+    <div class="schedule-title">Our Day Together 💌</div>
+    <div class="timeline">
+      <div class="event-card">1:00 PM – Pick up my favorite girl</div>
+      <div class="event-card">Target & Dollar Tree chaos 🛒</div>
+      <div class="event-card">Laser Tag 🔫 (I might let you win)</div>
+      <div class="event-card">Menchies 🍦 sweet like you</div>
+      <div class="event-card">Juanita Beach – music & future letters</div>
+      <div class="event-card">Dinner at Chutneys 🍽️</div>
+      <div class="event-card">8:45 PM – Drop home (reluctantly)</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const buttons = document.getElementById("buttons");
+const message = document.getElementById("loveMessage");
+const schedule = document.getElementById("schedule");
+const cards = document.querySelectorAll(".event-card");
+
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.transform = `translate(${Math.random()*120}px, ${Math.random()*60}px)`;
+});
+
+yesBtn.addEventListener("click",()=>{
+  buttons.style.display="none";
+  message.classList.add("show");
+
+  setTimeout(()=>{
+    schedule.style.display="block";
+
+    cards.forEach((card,index)=>{
+      setTimeout(()=>{
+        card.classList.add("show-card");
+      }, index * 300);
+    });
+
+  }, 1200);
+});
+</script>
+
+</body>
+</html>
